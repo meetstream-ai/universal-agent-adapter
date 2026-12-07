@@ -38,7 +38,7 @@ The first start may take several minutes. Paste missing keys when asked; they ar
 For a terminal without interactive input, first save the required credentials through interactive setup or provide them as environment variables:
 
 ```sh
-npm start -- --meeting https://meet.google.com/abc-defg-hij
+npm start -- --meeting https://meet.google.com/qhv-rnzw-ktp
 ```
 
 Replace the example with your real link. Normal startup creates one assistant and never starts a scripted test speaker. No MeetStream dashboard launch or stop is needed.

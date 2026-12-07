@@ -259,10 +259,10 @@ async def test_owned_meeting_join_crash_recovery_and_leave_before_config_deletio
         cloud.lost_bot_response = lost_response
         if lost_response:
             with pytest.raises(httpx.ReadTimeout):
-                await pilot.join('https://meet.google.com/abc-defg-hij')
+                await pilot.join('https://meet.google.com/qhv-rnzw-ktp')
             assert cloud.bot_creates[0][0] == cloud.bot_creates[1][0]
         else:
-            await pilot.join('https://meet.google.com/abc-defg-hij')
+            await pilot.join('https://meet.google.com/qhv-rnzw-ktp')
         payload = cloud.bot_creates[0][1]
         assert payload['agent_config_id'] == cid and payload['video_required'] is False
         assert 'socket_connection_url' not in payload and 'live_audio_required' not in payload
@@ -297,7 +297,7 @@ async def test_launcher_joins_and_stop_waits_for_inflight_bot_then_leaves(monkey
         return client_type(**kwargs)
     monkeypatch.setattr(quickstart.httpx, 'AsyncClient', clients)
     settings = quickstart.Settings(profile='fake', output='events', public_url='https://bridge.example', ledger=str(tmp_path / 'ledger.sqlite'))
-    running = asyncio.create_task(quickstart.run(settings, 'https://meet.google.com/abc-defg-hij', 0, mia=True))
+    running = asyncio.create_task(quickstart.run(settings, 'https://meet.google.com/qhv-rnzw-ktp', 0, mia=True))
     stopping = None
     try:
         await asyncio.wait_for(cloud.join_committed.wait(), 3)
@@ -342,14 +342,14 @@ async def test_join_rejection_replay_and_unconfirmed_cleanup_are_safe(monkeypatc
         pilot = MiaPilot(tmp_path, client=client)
         cid = await pilot.register(mia_functions('https://bridge.example', 'token'))
         if creation_result == 'replay':
-            bot_id = await pilot.join('https://meet.google.com/abc-defg-hij')
+            bot_id = await pilot.join('https://meet.google.com/qhv-rnzw-ktp')
             assert attempts[0] == attempts[1] and pilot.state['bot_id'] == bot_id
         elif creation_result == 'rejected':
             with pytest.raises(httpx.HTTPStatusError):
-                await pilot.join('https://meet.google.com/abc-defg-hij')
+                await pilot.join('https://meet.google.com/qhv-rnzw-ktp')
         else:
             with pytest.raises(httpx.ReadTimeout):
-                await pilot.join('https://meet.google.com/abc-defg-hij')
+                await pilot.join('https://meet.google.com/qhv-rnzw-ktp')
             with pytest.raises(PilotError, match='unconfirmed'):
                 await pilot.cleanup()
             assert cid in cloud.configs and pilot.state['pending'] and len(attempts) == 2

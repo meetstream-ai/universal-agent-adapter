@@ -146,7 +146,7 @@ def test_guided_setup_preserves_existing_values_and_hides_new_keys(monkeypatch, 
     monkeypatch.setattr(quickstart.getpass, "getpass", lambda prompt: secret)
     monkeypatch.setattr(quickstart.importlib.metadata, "version", lambda name: "fixture")
     args = SimpleNamespace(env_file=None, mode="meeting", runtime="langgraph", public_url="https://adapter.example",
-                           meeting="https://meet.google.com/abc-defg-hij", model=None)
+                           meeting="https://meet.google.com/qhv-rnzw-ktp", model=None)
     mode, settings, meeting = quickstart.setup(args)
     values = dotenv_values(".env")
     assert mode == "meeting" and settings.profile == "langgraph" and settings.model_provider == "google"
@@ -166,7 +166,7 @@ def test_hosted_mia_setup_generates_separate_tool_token_without_media_credential
     monkeypatch.setenv("MEETSTREAM_API_KEY", "fixture-meetstream-key")
     monkeypatch.setattr(sys, "stdin", SimpleNamespace(isatty=lambda: False))
     monkeypatch.setattr(quickstart.importlib.metadata, "version", lambda name: "fixture")
-    args = SimpleNamespace(env_file=None, mode="mia", runtime="adk", public_url="https://bridge.example", meeting="https://meet.google.com/abc-defg-hij", model=None)
+    args = SimpleNamespace(env_file=None, mode="mia", runtime="adk", public_url="https://bridge.example", meeting="https://meet.google.com/qhv-rnzw-ktp", model=None)
     mode, settings, meeting = quickstart.setup(args)
     assert mode == "mia" and meeting == args.meeting and settings.output == "events"
     values = dotenv_values(".env")
@@ -182,7 +182,7 @@ def test_default_start_remembers_openai_and_explicit_opt_out_uses_adk(monkeypatc
         monkeypatch.setenv(name, "fixture-" + name + "a" * 40)
     monkeypatch.setattr(sys, "stdin", SimpleNamespace(isatty=lambda: False))
     monkeypatch.setattr(quickstart.importlib.metadata, "version", lambda name: "fixture")
-    args = SimpleNamespace(env_file=None, mode=None, runtime=None, public_url="https://bridge.example", meeting="https://meet.google.com/abc-defg-hij", model=None)
+    args = SimpleNamespace(env_file=None, mode=None, runtime=None, public_url="https://bridge.example", meeting="https://meet.google.com/qhv-rnzw-ktp", model=None)
     mode, settings, _ = quickstart.setup(args)
     assert mode == "meeting" and settings.profile == "openai"
     args.allow_openai = False
@@ -255,7 +255,7 @@ async def test_one_window_start_preflights_and_closes_single_owned_bot_and_tunne
 
     monkeypatch.setattr(quickstart.httpx, "AsyncClient", client)
     settings = Settings(profile="fake", model="offline", output="chat", ledger=str(tmp_path / "ledger.sqlite"))
-    task = asyncio.create_task(quickstart.run(settings, "https://meet.google.com/abc-defg-hij", 0))
+    task = asyncio.create_task(quickstart.run(settings, "https://meet.google.com/qhv-rnzw-ktp", 0))
     if preflight_ok:
         await asyncio.wait_for(bot_created.wait(), 3)
         if stop_method == "cancel":
@@ -408,11 +408,11 @@ def test_default_start_prompts_for_meeting_link(monkeypatch, tmp_path):
     prompts = []
     def answer(prompt):
         prompts.append(prompt)
-        return 'https://meet.google.com/abc-defg-hij'
+        return 'https://meet.google.com/qhv-rnzw-ktp'
     monkeypatch.setattr('builtins.input', answer)
     args = SimpleNamespace(env_file=None, mode=None, runtime=None, public_url='https://bridge.example', meeting=None, model=None)
     mode, _, meeting = quickstart.setup(args)
-    assert mode == 'meeting' and meeting == 'https://meet.google.com/abc-defg-hij'
+    assert mode == 'meeting' and meeting == 'https://meet.google.com/qhv-rnzw-ktp'
     assert prompts == ['Paste your meeting URL: ']
     monkeypatch.setattr(sys, 'stdin', SimpleNamespace(isatty=lambda: False))
     with pytest.raises(quickstart.SetupError, match='--meeting'):
@@ -427,7 +427,7 @@ def test_default_openai_switching_requires_its_own_credential(monkeypatch, tmp_p
     monkeypatch.setattr(sys, 'stdin', SimpleNamespace(isatty=lambda: False))
     monkeypatch.setattr(quickstart.importlib.metadata, 'version', lambda name: 'fixture')
     args = SimpleNamespace(env_file=None, mode=None, runtime='adk',
-                           public_url='https://bridge.example', meeting='https://meet.google.com/abc-defg-hij', model=None)
+                           public_url='https://bridge.example', meeting='https://meet.google.com/qhv-rnzw-ktp', model=None)
     with pytest.raises(quickstart.SetupError, match='Missing OPENAI_API_KEY'):
         quickstart.setup(args)
     monkeypatch.setenv('OPENAI_API_KEY', 'fixture-openai')

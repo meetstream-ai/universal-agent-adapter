@@ -257,7 +257,7 @@ def test_events_mode_completes_without_owning_meeting_media(monkeypatch, tmp_pat
     app = create_app(Settings(profile='fake', output='events', transcript_source='deepgram', ledger=str(tmp_path / 'ledger.sqlite')))
     with TestClient(app) as client:
         assert client.post('/v1/sessions', headers=AUTH,
-                           json={'meeting_link': 'https://meet.google.com/abc-defg-hij'}).status_code == 400
+                           json={'meeting_link': 'https://meet.google.com/qhv-rnzw-ktp'}).status_code == 400
         session = create(client)
         assert session['output'] == 'events' and session['deployment'] == 'reasoning_service'
         sid = session['session_id']
@@ -308,7 +308,7 @@ def test_owned_bot_cleanup_retains_pending_exit_across_restart(monkeypatch, tmp_
     app = create_app(settings, api_client=api)
     with TestClient(app) as client:
         session = client.post("/v1/sessions", headers=AUTH,
-                              json={"meeting_link": "https://meet.google.com/abc-defg-hij"}).json()
+                              json={"meeting_link": "https://meet.google.com/qhv-rnzw-ktp"}).json()
         response = client.post(f"/v1/sessions/{session['session_id']}/stop", headers=AUTH)
         assert response.status_code == (200 if already_absent else 202)
         assert client.get(f"/v1/sessions/{session['session_id']}", headers=AUTH).status_code == 404
@@ -475,7 +475,7 @@ def test_owned_departure_requested_before_transport_close(monkeypatch, tmp_path,
                               ledger=str(tmp_path / "cleanup.sqlite")), api_client=api)
     with TestClient(app) as client:
         session = client.post("/v1/sessions", headers=AUTH,
-                              json={"meeting_link": "https://meet.google.com/abc-defg-hij"}).json()
+                              json={"meeting_link": "https://meet.google.com/qhv-rnzw-ktp"}).json()
         record = app.state.records[session['session_id']]
         record.output.socket = Socket()
         response = client.post(f"/v1/sessions/{record.id}/stop", headers=AUTH)
